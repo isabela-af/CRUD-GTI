@@ -88,3 +88,15 @@ export async function excluirVisita(
   itens = itens.map((i) => (i.id === itemId ? atualizado : i));
   return atualizado;
 }
+
+export async function alternarStatus(id: string): Promise<Item> {
+  await esperar(300);
+  const item = itens.find((i) => i.id === id);
+  if (!item) {
+    throw new Error('Item não encontrado');
+  }
+  const novoStatus = item.status === 'ativo' ? 'inativo' : 'ativo';
+  const atualizado: Item = { ...item, status: novoStatus };
+  itens = itens.map((i) => (i.id === id ? atualizado : i));
+  return atualizado;
+}

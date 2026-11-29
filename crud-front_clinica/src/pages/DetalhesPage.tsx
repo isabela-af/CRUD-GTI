@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import StatusBadge from '../components/StatusBadge';
 import {
   adicionarVisita,
+  alternarStatus,
   buscarPorId,
   excluirVisita,
 } from '../services/itemService';
@@ -64,6 +65,16 @@ export default function DetalhesPage() {
     setItem(atualizado);
   }
 
+  async function handleAlternarStatus() {
+    if (!item) return;
+    try {
+      const atualizado = await alternarStatus(item.id);
+      setItem(atualizado);
+    } catch {
+      setErro('Não foi possível alterar a situação.');
+    }
+  }
+
   if (carregando) {
     return <p className="mensagem-info">{t('carregando')}</p>;
   }
@@ -95,10 +106,24 @@ export default function DetalhesPage() {
         <dd>{item.descricao || '—'}</dd>
       </dl>
 
-      <div className="formulario-botoes">
+      <div className="formulario-botoes nao-imprimir">
         <Link to={`/editar/${item.id}`} className="botao">
           {t('editar')}
         </Link>
+        <button
+          type="button"
+          className="botao botao-status"
+          onClick={handleAlternarStatus}
+        >
+          {item.status === 'ativo' ? t('darAlta') : t('retornarTratamento')}
+        </button>
+        <button
+          type="button"
+          className="botao botao-secundario"
+          onClick={() => window.print()}
+        >
+          {t('imprimirFicha')}
+        </button>
         <Link to="/" className="botao botao-secundario">
           {t('voltar')}
         </Link>
@@ -118,7 +143,7 @@ export default function DetalhesPage() {
               <th>{t('colunaMotivo')}</th>
               <th>{t('colunaVeterinario')}</th>
               <th>{t('colunaLaudo')}</th>
-              <th>{t('colunaAcoes')}</th>
+              <th className="nao-imprimir">{t('colunaAcoes')}</th>
             </tr>
           </thead>
           <tbody>
@@ -128,7 +153,7 @@ export default function DetalhesPage() {
                 <td>{visita.motivo}</td>
                 <td>{visita.veterinario}</td>
                 <td>{visita.laudo}</td>
-                <td>
+                <td className="nao-imprimir">
                   <button
                     className="botao-link perigo"
                     onClick={() => handleExcluirVisita(visita.id)}
@@ -142,53 +167,55 @@ export default function DetalhesPage() {
         </table>
       )}
 
-      <h3>{t('registrarVisita')}</h3>
-      <form className="formulario" onSubmit={handleAdicionarVisita}>
-        <label>
-          {t('colunaData')}
-          <input
-            type="date"
-            value={data}
-            onChange={(e) => setData(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          {t('colunaMotivo')}
-          <input
-            type="text"
-            placeholder="Ex: Vacina V10, Consulta de rotina..."
-            value={motivo}
-            onChange={(e) => setMotivo(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          {t('colunaVeterinario')}
-          <input
-            type="text"
-            placeholder="Ex: Dra. Ana"
-            value={veterinario}
-            onChange={(e) => setVeterinario(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          {t('colunaLaudo')}
-          <input
-            type="text"
-            placeholder="Ex: Animal saudável, vacinado..."
-            value={laudo}
-            onChange={(e) => setLaudo(e.target.value)}
-            required
-          />
-        </label>
-        <div className="formulario-botoes">
-          <button type="submit" className="botao">
-            {t('adicionarVisita')}
-          </button>
-        </div>
-      </form>
+      <div className="nao-imprimir">
+        <h3>{t('registrarVisita')}</h3>
+        <form className="formulario" onSubmit={handleAdicionarVisita}>
+          <label>
+            {t('colunaData')}
+            <input
+              type="date"
+              value={data}
+              onChange={(e) => setData(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            {t('colunaMotivo')}
+            <input
+              type="text"
+              placeholder="Ex: Vacina V10, Consulta de rotina..."
+              value={motivo}
+              onChange={(e) => setMotivo(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            {t('colunaVeterinario')}
+            <input
+              type="text"
+              placeholder="Ex: Dra. Ana"
+              value={veterinario}
+              onChange={(e) => setVeterinario(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            {t('colunaLaudo')}
+            <input
+              type="text"
+              placeholder="Ex: Animal saudável, vacinado..."
+              value={laudo}
+              onChange={(e) => setLaudo(e.target.value)}
+              required
+            />
+          </label>
+          <div className="formulario-botoes">
+            <button type="submit" className="botao">
+              {t('adicionarVisita')}
+            </button>
+          </div>
+        </form>
+      </div>
     </section>
   );
 }

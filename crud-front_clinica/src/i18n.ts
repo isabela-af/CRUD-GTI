@@ -34,7 +34,10 @@ i18n.use(initReactI18next).init({
         campoValor: 'Valor da consulta',
         campoDescricao: 'Observações',
         registrarVisita: 'Registrar Visita Anterior',
-        adicionarVisita: 'Adicionar Visita'
+        adicionarVisita: 'Adicionar Visita',
+        darAlta: '✅ Dar Alta',
+        retornarTratamento: '🏥 Retornar ao Tratamento',
+        imprimirFicha: '🖨️ Imprimir Prontuário'
       }
     },
     en: {
@@ -68,7 +71,10 @@ i18n.use(initReactI18next).init({
         campoValor: 'Consultation Fee',
         campoDescricao: 'Notes',
         registrarVisita: 'Register Previous Visit',
-        adicionarVisita: 'Add Visit'
+        adicionarVisita: 'Add Visit',
+        darAlta: '✅ Discharge Patient',
+        retornarTratamento: '🏥 Return to Treatment',
+        imprimirFicha: '🖨️ Print Medical Record'
       }
     }
   },

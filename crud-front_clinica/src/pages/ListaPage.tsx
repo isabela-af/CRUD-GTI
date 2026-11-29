@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import StatusBadge from '../components/StatusBadge';
 import { tema } from '../config/tema';
-import { excluir, listar } from '../services/itemService';
+import { alternarStatus, excluir, listar } from '../services/itemService';
 import type { Item } from '../types/Item';
 import { formatarMoeda } from '../utils/formatar';
 
@@ -43,6 +43,15 @@ export default function ListaPage() {
       await carregar();
     } catch {
       setErro('Não foi possível excluir o registro.');
+    }
+  }
+
+  async function handleAlternarStatus(item: Item) {
+    try {
+      await alternarStatus(item.id);
+      await carregar();
+    } catch {
+      setErro('Não foi possível alterar a situação.');
     }
   }
 
@@ -189,6 +198,12 @@ export default function ListaPage() {
                   <div className="acoes">
                     <Link to={`/detalhes/${item.id}`}>{t('ver')}</Link>
                     <Link to={`/editar/${item.id}`}>{t('editar')}</Link>
+                    <button
+                      className="botao-link status-acao"
+                      onClick={() => handleAlternarStatus(item)}
+                    >
+                      {item.status === 'ativo' ? t('darAlta') : t('retornarTratamento')}
+                    </button>
                     <button
                       className="botao-link perigo"
                       onClick={() => handleExcluir(item)}
